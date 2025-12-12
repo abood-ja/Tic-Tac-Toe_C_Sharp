@@ -13,14 +13,76 @@ namespace WindowsFormsApp1
     public partial class Form1 : Form
     {
         private int turn=0;
+        private bool gameOver = false;
         public Form1()
         {
             InitializeComponent();
         }
-        private void checkWinner()
+        private void draw()
         {
+            lblTurn.Text = "Game Over";
+            lblWinner.Text = "Draw";
+            turn = 0;
+            gameOver = true;
+        }
+        private void win(string winner)
+        {
+            if (winner == "X")
+            {
+                lblWinner.Text = "Player 1";
+                lblTurn.Text = "Game Over";
+            }
+            else
+            {
+                lblWinner.Text = "Player 2";
+                lblTurn.Text = "Game Over";
+            }
+            gameOver = true;
 
         }
+        private void checkWinner()
+        {
+            if (pic1.Tag.ToString() == pic2.Tag.ToString() && pic2.Tag.ToString() == pic3.Tag.ToString()&&pic1.Tag.ToString()!="?")
+            {
+                win(pic1.Tag.ToString());
+            }
+            else if (pic4.Tag.ToString() == pic5.Tag.ToString() && pic5.Tag.ToString() == pic6.Tag.ToString() && pic6.Tag.ToString() != "?")
+            {
+                win(pic4.Tag.ToString());
+            }
+            else if (pic7.Tag.ToString() == pic8.Tag.ToString() && pic8.Tag.ToString() == pic9.Tag.ToString() && pic9.Tag.ToString() != "?")
+            {
+                win(pic7.Tag.ToString());
+            }
+            else if (pic1.Tag.ToString() == pic4.Tag.ToString() && pic4.Tag.ToString() == pic7.Tag.ToString() && pic7.Tag.ToString() != "?")
+            {
+                win(pic1.Tag.ToString());
+            }
+            else if (pic2.Tag.ToString() == pic5.Tag.ToString() && pic5.Tag.ToString() == pic8.Tag.ToString() && pic8.Tag.ToString() != "?")
+            {
+                win(pic2.Tag.ToString());
+            }
+            else if (pic3.Tag.ToString() == pic6.Tag.ToString() && pic6.Tag.ToString() == pic9.Tag.ToString() && pic9.Tag.ToString() != "?")
+            {
+                win(pic3.Tag.ToString());
+            }
+            else if (pic1.Tag.ToString() == pic5.Tag.ToString() && pic5.Tag.ToString() == pic9.Tag.ToString() && pic9.Tag.ToString() != "?")
+            {
+                win(pic1.Tag.ToString());
+            }
+            else if (pic3.Tag.ToString() == pic5.Tag.ToString() && pic5.Tag.ToString() == pic7.Tag.ToString() && pic7.Tag.ToString() != "?")
+            {
+                win(pic3.Tag.ToString());
+            }
+            else if(pic1.Tag.ToString()!="?"&& pic2.Tag.ToString() != "?" && pic3.Tag.ToString() != "?"
+                && pic4.Tag.ToString() != "?" && pic5.Tag.ToString() != "?" && pic6.Tag.ToString() != "?"
+                && pic7.Tag.ToString() != "?" && pic8.Tag.ToString() != "?" && pic9.Tag.ToString() != "?")
+            {
+                draw();
+            }
+
+        }
+        
         private void checkTurn()
         {
             if (this.turn == 0)
@@ -57,6 +119,7 @@ namespace WindowsFormsApp1
             pic8.Tag = restartTag;
             pic9.Tag = restartTag;
             lblWinner.Text = "In Progress";
+            gameOver = false;
 
             checkTurn();
 
@@ -80,30 +143,10 @@ namespace WindowsFormsApp1
 
         }
 
-        private void pic1_Click(object sender, EventArgs e)
+        private void pic_Click(object sender, EventArgs e)
         {
             PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-               
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-               
-            }
-            checkTurn();
-        }
-
-        private void pic2_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
+            if (pic.Tag.ToString() != "?"||gameOver)
                 return;
             if (turn == 0)
             {
@@ -118,202 +161,19 @@ namespace WindowsFormsApp1
 
             }
             checkTurn();
+            checkWinner();
 
         }
 
-        private void pic3_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
+   
+       
 
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-        private void pic4_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-        private void pic5_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-        private void pic6_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-        private void pic7_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-        private void pic8_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-        private void pic9_Click(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            if (pic.Tag.ToString() != "?")
-                return;
-            if (turn == 0)
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\X.png");
-                pic.Tag = "X";
-
-            }
-            else
-            {
-                pic.Image = Image.FromFile(@"C:\Users\abood\Github\Tic-Tac-Toe_CSharp\Images\O.png");
-                pic.Tag = "O";
-
-            }
-            checkTurn();
-        }
-
-
-        private void pic1_MouseHover(object sender, EventArgs e)
+        private void pic_MouseHover(object sender, EventArgs e)
         {
             PictureBox pic = (PictureBox)sender;
             pic.Cursor = Cursors.Hand;
         }
 
-        private void pic2_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic3_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic4_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic5_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic6_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic7_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic8_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
-
-        private void pic9_MouseHover(object sender, EventArgs e)
-        {
-            PictureBox pic = (PictureBox)sender;
-            pic.Cursor = Cursors.Hand;
-        }
+       
     }
 }

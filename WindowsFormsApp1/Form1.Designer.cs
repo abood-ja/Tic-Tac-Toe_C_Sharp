@@ -104,7 +104,7 @@
             this.lblWinner.AutoSize = true;
             this.lblWinner.Font = new System.Drawing.Font("Microsoft Sans Serif", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWinner.ForeColor = System.Drawing.Color.Lime;
-            this.lblWinner.Location = new System.Drawing.Point(40, 282);
+            this.lblWinner.Location = new System.Drawing.Point(65, 282);
             this.lblWinner.Name = "lblWinner";
             this.lblWinner.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.lblWinner.Size = new System.Drawing.Size(219, 42);
@@ -134,8 +134,8 @@
             this.pic1.TabIndex = 6;
             this.pic1.TabStop = false;
             this.pic1.Tag = "?";
-            this.pic1.Click += new System.EventHandler(this.pic1_Click);
-            this.pic1.MouseHover += new System.EventHandler(this.pic1_MouseHover);
+            this.pic1.Click += new System.EventHandler(this.pic_Click);
+            this.pic1.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic4
             // 
@@ -147,8 +147,8 @@
             this.pic4.TabIndex = 7;
             this.pic4.TabStop = false;
             this.pic4.Tag = "?";
-            this.pic4.Click += new System.EventHandler(this.pic4_Click);
-            this.pic4.MouseHover += new System.EventHandler(this.pic4_MouseHover);
+            this.pic4.Click += new System.EventHandler(this.pic_Click);
+            this.pic4.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic7
             // 
@@ -160,8 +160,8 @@
             this.pic7.TabIndex = 8;
             this.pic7.TabStop = false;
             this.pic7.Tag = "?";
-            this.pic7.Click += new System.EventHandler(this.pic7_Click);
-            this.pic7.MouseHover += new System.EventHandler(this.pic7_MouseHover);
+            this.pic7.Click += new System.EventHandler(this.pic_Click);
+            this.pic7.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic2
             // 
@@ -173,8 +173,8 @@
             this.pic2.TabIndex = 9;
             this.pic2.TabStop = false;
             this.pic2.Tag = "?";
-            this.pic2.Click += new System.EventHandler(this.pic2_Click);
-            this.pic2.MouseHover += new System.EventHandler(this.pic2_MouseHover);
+            this.pic2.Click += new System.EventHandler(this.pic_Click);
+            this.pic2.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic3
             // 
@@ -186,8 +186,8 @@
             this.pic3.TabIndex = 10;
             this.pic3.TabStop = false;
             this.pic3.Tag = "?";
-            this.pic3.Click += new System.EventHandler(this.pic3_Click);
-            this.pic3.MouseHover += new System.EventHandler(this.pic3_MouseHover);
+            this.pic3.Click += new System.EventHandler(this.pic_Click);
+            this.pic3.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic5
             // 
@@ -199,8 +199,8 @@
             this.pic5.TabIndex = 11;
             this.pic5.TabStop = false;
             this.pic5.Tag = "?";
-            this.pic5.Click += new System.EventHandler(this.pic5_Click);
-            this.pic5.MouseHover += new System.EventHandler(this.pic5_MouseHover);
+            this.pic5.Click += new System.EventHandler(this.pic_Click);
+            this.pic5.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic6
             // 
@@ -212,8 +212,8 @@
             this.pic6.TabIndex = 12;
             this.pic6.TabStop = false;
             this.pic6.Tag = "?";
-            this.pic6.Click += new System.EventHandler(this.pic6_Click);
-            this.pic6.MouseHover += new System.EventHandler(this.pic6_MouseHover);
+            this.pic6.Click += new System.EventHandler(this.pic_Click);
+            this.pic6.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic8
             // 
@@ -225,8 +225,8 @@
             this.pic8.TabIndex = 13;
             this.pic8.TabStop = false;
             this.pic8.Tag = "?";
-            this.pic8.Click += new System.EventHandler(this.pic8_Click);
-            this.pic8.MouseHover += new System.EventHandler(this.pic8_MouseHover);
+            this.pic8.Click += new System.EventHandler(this.pic_Click);
+            this.pic8.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // pic9
             // 
@@ -238,8 +238,8 @@
             this.pic9.TabIndex = 14;
             this.pic9.TabStop = false;
             this.pic9.Tag = "?";
-            this.pic9.Click += new System.EventHandler(this.pic9_Click);
-            this.pic9.MouseHover += new System.EventHandler(this.pic9_MouseHover);
+            this.pic9.Click += new System.EventHandler(this.pic_Click);
+            this.pic9.MouseHover += new System.EventHandler(this.pic_MouseHover);
             // 
             // Form1
             // 
